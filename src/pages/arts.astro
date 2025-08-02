@@ -1,0 +1,89 @@
+---
+import Layout from '@/layouts/Layout.astro'
+
+const instagramVideos = [
+  { url: "https://www.instagram.com/reel/C-Sn-e_yzsV/", 
+    title: "Video 1", 
+    thumbnail: "/images/instagram/video1.png"
+    },  
+  { url: "https://www.instagram.com/reel/DA5RqRHRKaN/", 
+    title: "Video 2", 
+    thumbnail: "/images/instagram/video2.png" 
+    },
+  { url: "https://www.instagram.com/reel/DKpndkEzE6P/", 
+    title: "Video 3", 
+    thumbnail: "/images/instagram/video3.png" 
+    },
+  { url: "https://www.instagram.com/reel/DL4tCBKzCBS/",    
+    title: "Video 4", 
+    thumbnail: "/images/instagram/video4.png" 
+    },
+]
+
+const danceVideos = [
+  {
+    subheading: "Javali – my flirtatious piece",
+    url: "https://www.youtube.com/embed/cUuU5-pBX0o?si=P0zAmFRXzzEcjcBP",
+    description: "<em>Fun factL I wasn\'t able to emote properly, my teacher asked me to go observe people in love (clearly i have no idea what love is).</em><br><br>This is a fun flirty piece about a girl asking her lover to come to her, hold her hand and embrace her. She has been struck by cupid\'s arrow and now spending time without him is painful.",
+  },
+  {
+    subheading: "Krishna Nee Begane Baro – my motherly love piece",
+    url: "https://www.youtube.com/embed/Pb-yU9OfZdM?si=WfFsX6npuFbLSCWX",
+    description: "<em>Fun Fact: I thought about my dog while doing this piece</em><br><br>The mother calls her son to come back to her. She first tries to play with him, plead him, bribe him with food, then gets angry and asks him to come immediately so they can go home. Through this piece, we also learn more about her son, Krishna, that his face shines like the moon, his skin is as soft as the lotus flower and as blue as the beautiful sky, and that when he opens his mouth, his mother finds the entire universe inside it.",
+  },
+  {
+    subheading: "Bho Shambo – my anger piece",
+    url: "https://www.youtube.com/embed/nNC3MUry8j4?si=Onw34-jhzonR6NBX",
+    description: '<em>Fun Fact: My teacher told me to channel all my anger at the world while dancing this.</em><br><br>This is a piece about Shiva. He takes away people\'s problems and wears the sun and moon in his hair.',
+  },
+]
+---
+
+<Layout>
+  <section class="max-w-6xl mx-auto px-4 pt-24 pb-12">
+    <h1 class="text-4xl font-bold mb-8 text-indigo-700">Arts</h1>
+
+    <!-- Art Section -->
+    <div class="mb-16">
+      <h2 class="text-2xl font-semibold text-gray-800 mb-2">art to boost your self esteem</h2>
+      <p class="text-gray-600 mb-6">I created a bunch of art that showcases the journey from self hatred to self love. No matter how much you try to change yourself extrernally, you'll never feel confident until you change the way you look at yourself. Try to look through a lens of love.</p>
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+        {instagramVideos.map((video) => (
+          <div class="aspect-w-1 aspect-h-1 bg-gray-100 rounded-lg overflow-hidden">
+            <a href={video.url} target="_blank" rel="noopener noreferrer" class="block w-full h-full">
+              <img
+                src={video.thumbnail}
+                alt={video.title}
+                class="object-cover w-full h-full"
+                loading="lazy"
+              />
+            </a>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <!-- Dance Section -->
+    <div class="mt-16">
+      <h2 class="text-2xl font-semibold text-gray-800 mb-6">Dance</h2>
+      {danceVideos.map((item) => (
+        <div class="mb-12">
+          <h3 class="text-xl font-semibold text-indigo-700 mb-4">{item.subheading}</h3>
+          <div class="flex flex-col md:flex-row gap-6 items-start">
+            <div class="w-full md:w-1/2 aspect-video rounded-lg overflow-hidden shadow-lg">
+              <iframe
+                src={item.url}
+                title={item.subheading}
+                frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen
+                class="w-full h-full"
+              ></iframe>
+            </div>
+            <div class="md:w-1/2 text-gray-700 text-base leading-relaxed" set:html={item.description}></div>
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+</Layout>

@@ -4,11 +4,30 @@
 @plugin '@tailwindcss/forms';
 @plugin '@tailwindcss/typography';
 
+@layer utilities {
+  .test-lavender {
+    background-color: #ad98ef !important;
+  }
+}
+
 /* Theme Customizations */
 @theme {
   --font-sans:
     'InterVariable', 'Inter', ui-sans-serif, system-ui, sans-serif,
     'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+}
+
+@theme {
+  --color-lavender-50: #f6f4fb;
+  --color-lavender-100: #bdb4ef;
+  --color-lavender-200: #e0dffc;
+  --color-lavender-300: #c6bdf7;
+  --color-lavender-400: #ad98ef;
+  --color-lavender-500: #987de3;
+  --color-lavender-600: #8368ca;
+  --color-lavender-700: #6c53ac;
+  --color-lavender-800: #57438a;
+  --color-lavender-900: #370a79;
 }
 
 /* Toggle dark mode manually */

@@ -1,0 +1,45 @@
+---
+import Layout from '@/layouts/Layout.astro'
+import { getCollection } from 'astro:content'
+import { type CollectionEntry } from 'astro:content'
+
+const allBooks: Array<CollectionEntry<'books'>> = await getCollection('books')
+---
+
+<Layout title="Books">
+<section id="bookshelf" class="max-w-4xl mx-auto py-16 px-4 pt-24 pb-12 grid gap-8">
+    <h3 class="text-2xl font-bold mb-8 text-center">
+        my books
+    </h3>
+
+      {/* books grid: 1 column on mobile, 3 columns on larger screens */}
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-8">
+        {/* loop through your books data, display one book per column */}
+         {allBooks.map(book => (
+        // clickable card for each book
+          <a href={book.data.link}>
+            {/* book cover image */}
+            <img
+              src={book.data.cover}      
+             
+              alt={book.data.title}    
+              class="w-full h-full object-cover rounded-md shadow-md mb-4 border-2 border-lavender-400 group-hover:border-lavender-600"
+            />
+            {/* book title, clickable (since it’s inside <a>) */}
+            <h4 class="text-xl font-semibold text-lavender-800 group-hover:text-lavender-600 mb-1 text-center">
+              {book.data.title}
+            </h4>
+            {/* short book description/summary */}
+            <p class="text-sm text-gray-700 text-center">
+              {book.data.summary}
+            </p>
+            {/* tags, small text below summary */}
+            <div class="mt-2 text-xs text-gray-500 text-center">
+              <span class="font-bold">Tags:</span> {book.data.tags.join(', ')}
+            </div>
+          </a>
+        ))}
+      </div>
+    </section>
+
+</Layout>

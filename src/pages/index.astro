@@ -8,8 +8,14 @@ import mindMapImage from '@/images/mind-map.svg'
 import codeReviewImage from '@/images/code-review.svg'
 import dotsTriangle from '@/images/dots-triangle.svg'
 import avatarImage from '@/images/avatar.png'
----
+import { getCollection } from 'astro:content'
 
+const allBooks = await getCollection('books')
+---
+<div class="w-full h-24 bg-[#ad98ef]">
+  <span class="text-[var(--color-lavender-700)] dark:text-[var(--color-lavender-700)]">Divya Tarak</span>
+  if you see lavender, it's working.
+</div>
 <Layout title="Home">
   <main>
     <section
@@ -17,201 +23,107 @@ import avatarImage from '@/images/avatar.png'
     >
       <div class="text-4xl font-bold text-center sm:text-left">
         <div class="leading-tight dark:text-gray-100">
-          Astro Portfolio Starter
+          <span class="text-[var(--color-lavender-700)] dark:text-[var(--color-lavender-700)]">Divya Tarak</span>
         </div>
-        <div
-          class="text-indigo-700 dark:text-indigo-500 leading-tight sm:mr-16"
-        >
-          Powered by Astro and Tailwind CSS
+        <div class="mt-4 text-2xl font-normal text-[var(--color-lavender-700)] dark:text-[var(--color-lavender-700)]">
+          your new favorite author :) <br />
+          a trifecta of creative expression: author, dancer, artist. 
         </div>
       </div>
-      <div class="mt-8 sm:mt-0">
-        <Image src={developerImage} alt="developer" class="mx-auto sm:mx-0" />
+      <div class="mt-8 sm:mt-0 flex flex-col items-center">
+        <Image
+          src="/images/YOUR-PHOTO.png" 
+          alt="Divya Tarak author photo" 
+          width={300} 
+          height={300}
+          class="rounded-full w-36 h-36 object-cover shadow-lg" 
+/>
       </div>
     </section>
-    <!-- end hero -->
 
     <section class="max-w-3xl mx-auto px-4 xl:px-0">
-      <p class="dark:text-gray-100">
-        Lorem ipsum dolor sit amet consectetur adipisicing elit. Tempore non
-        ipsa sed hic illum ex corrupti quasi, corporis consequatur praesentium
-        fugiat perferendis sunt molestias temporibus placeat magnam aspernatur
-        sequi iure pariatur reprehenderit maxime doloremque ut facilis illo.
-        Corrupti, vel et?
+      <p class="text-[var(--color-lavender-700)] dark:text-[var(--color-lavender-700)]">
+        hi. i think stories can change the world. welcome to the ones i made up in my head. i hope you like it here.
       </p>
-
-      <div class="flex justify-between items-center my-14">
-        <div class="w-full sm:w-1/2 px-8 py-8 sm:py-0">
-          <Image src={mindMapImage} alt="mind map" />
-        </div>
-        <div class="w-1/2 px-8 hidden sm:flex justify-end">
-          <Image src={codeReviewImage} alt="code review" />
-        </div>
-      </div>
     </section>
 
     <section
-      id="projects"
-      class="scroll-mt-16 max-w-3xl mx-auto border-t border-b border-gray-300 dark:border-gray-700 py-16 mb-16 relative px-4 xl:px-0"
+      id="bookshelf"
+      class="max-w-4xl mx-auto py-16 px-4 grid gap-8"
     >
-      <h3 class="dark:text-gray-100 font-bold">
-        Here are some projects I've worked on:
+      {/* section heading */}
+      <h3 class="text-2xl font-bold mb-8 text-center">
+        my books
       </h3>
 
-      <div class="absolute right-0 transform rotate-180 translate-x-[120%]">
-        <Image src={dotsTriangle} alt="dots" class="hidden xl:block" />
+      {/* books grid: 1 column on mobile, 3 columns on larger screens */}
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-8">
+        {/* loop through your books data, display one book per column */}
+         {allBooks
+         .sort((a,b) => new Date(b.data.date).getTime() - new Date(a.data.date).getTime())
+         .map(book => (
+        // clickable card for each book
+          <a href={book.data.link}>
+            {/* book cover image */}
+            <img
+              src={book.data.cover}      
+             
+              alt={book.data.title}    
+              class="w-full h-[430px] object-cover rounded-md shadow-md mb-4 border-2 border-lavender-400 group-hover:border-lavender-600"
+            />
+            {/* book title, clickable (since it’s inside <a>) */}
+            <h4 class="text-xl font-semibold text-lavender-800 group-hover:text-lavender-600 mb-1 text-center">
+              {book.data.title}
+            </h4>
+            {/* short book description/summary */}
+            <p class="text-sm text-gray-700 text-center">
+              {book.data.summary}
+            </p>
+            {/* tags, small text below summary */}
+            <div class="mt-2 text-xs text-gray-500 text-center">
+              <span class="font-bold">Tags:</span> {book.data.tags.join(', ')}
+            </div>
+          </a>
+        ))}
       </div>
-
-      <ul class="text-indigo-600 dark:text-indigo-500 mt-10 space-y-6">
-        <li class="flex items-start">
-          <IconCheckmark />
-          <span class="ml-4">
-            <h4 class="text-gray-800 dark:text-gray-100 font-semibold">
-              Project Name 1
-            </h4>
-            <p class="text-gray-600 dark:text-gray-300 mt-2">
-              Lorem ipsum dolor sit amet consectetur, adipisicing elit.
-              Veritatis ad neque doloribus quod exercitationem est nulla
-              reiciendis in unde eum.
-            </p>
-          </span>
-        </li>
-        <li class="flex items-start">
-          <IconCheckmark />
-          <span class="ml-4">
-            <h4 class="text-gray-800 dark:text-gray-100 font-semibold">
-              Project Name 2
-            </h4>
-            <p class="text-gray-600 dark:text-gray-300 mt-2">
-              Lorem ipsum dolor sit amet consectetur, adipisicing elit.
-              Veritatis ad neque doloribus quod exercitationem est nulla
-              reiciendis in unde eum.
-            </p>
-          </span>
-        </li>
-        <li class="flex items-start">
-          <IconCheckmark />
-          <span class="ml-4">
-            <h4 class="text-gray-800 dark:text-gray-100 font-semibold">
-              Project Name 3
-            </h4>
-            <p class="text-gray-600 dark:text-gray-300 mt-2">
-              Lorem ipsum dolor sit amet consectetur, adipisicing elit.
-              Veritatis ad neque doloribus quod exercitationem est nulla
-              reiciendis in unde eum.
-            </p>
-          </span>
-        </li>
-        <li class="flex items-start">
-          <IconCheckmark />
-          <span class="ml-4">
-            <h4 class="text-gray-800 dark:text-gray-100 font-semibold">
-              Project Name 4
-            </h4>
-            <p class="text-gray-600 dark:text-gray-300 mt-2">
-              Lorem ipsum dolor sit amet consectetur, adipisicing elit.
-              Veritatis ad neque doloribus quod exercitationem est nulla
-              reiciendis in unde eum.
-            </p>
-          </span>
-        </li>
-      </ul>
     </section>
 
-    <section
-      id="about"
+    <section 
+      id="video"
       class="scroll-mt-32 max-w-3xl mx-auto relative px-4 xl:px-0"
     >
-      <h3 class="dark:text-gray-100 font-bold">Get to know me</h3>
-
-      <div class="flex items-center flex-col sm:flex-row mt-6">
-        <Image src={avatarImage} alt="avatar" class="rounded-full w-32 h-32" />
-        <div>
-          <p class="dark:text-gray-100 sm:ml-6 mt-6 sm:mt-0">
-            Lorem ipsum dolor sit amet, consectetur adipisicing elit. Quibusdam
-            quam praesentium eligendi autem voluptate vero quo voluptatem, qui
-            possimus debitis iste amet ea voluptatum aut consectetur. Velit quos
-            at explicabo?
-          </p>
-        </div>
-      </div>
-
       <div class="my-16">
         <iframe
           class="w-full aspect-video"
-          src="https://www.youtube.com/embed/dQw4w9WgXcQ?si=1BVDnJeZozmDWGGk"
+          src="https://www.youtube.com/embed/mo5-jZpmgxE?si=MueHLMiNYB3bsToF"
           allowfullscreen></iframe>
       </div>
     </section>
 
-    <section
-      id="contact"
-      class="scroll-mt-28 bg-gray-100 dark:bg-slate-800 mt-10 py-12 px-4 xl:px-0"
-    >
-      <div class="max-w-3xl mx-auto relative">
-        <h3 class="font-bold dark:text-gray-100">Contact me</h3>
 
-        <div class="absolute left-0 transform -translate-x-[120%] rotate-180">
-          <Image src={dotsTriangle} alt="dots" />
-        </div>
 
-        <p class="dark:text-gray-100 mt-6">
-          Static sites cannot submit forms on their own. However, services like
-          <Link href="https://www.netlify.com/docs/form-handling" newTab>
-            Netlify Forms
-          </Link>
-          or
-          <Link href="https://formspree.io" newTab>FormSpree</Link>
-          can help you do this without a backend.
-        </p>
+    <section id="newsletter" class="my-16 flex flex-col items-center">
+      <h2 class="text-2xl font-bold mb-4 text-lavender-700 dark:text-lavender-400">subscribe to my newsletter</h2>
+      <iframe 
+        src="https://divyatarak.substack.com/embed"
+        width="680"
+        height="400"
+        style="border:1px solid #EEE; background:white; border-radius:0.5rem; box-shadow:0 2px 16px rgba(0,0,0,0.05);"
+        frameborder="0"
+        scrolling="no"
+        title="substack signup"
+        class="w-full max-w-md"
+      ></iframe>
 
-        <div class="mt-12">
-          <form action="#" class="grid grid-cols-2 gap-6">
-            <div class="col-span-2 sm:col-span-1">
-              <label for="name" class="block dark:text-gray-100">Name</label>
-              <input
-                type="text"
-                name="name"
-                id="name"
-                placeholder="Your name"
-                class="block dark:bg-slate-700 dark:text-gray-100 w-full rounded-md border-0 text-gray-900 shadow-sm placeholder:text-gray-400 focus:ring-1 focus:ring-inset focus:ring-indigo-600 p-4 mt-2"
-              />
-            </div>
-            <div class="col-span-2 sm:col-span-1">
-              <label for="email" class="block dark:text-gray-100">Email</label>
-              <input
-                type="text"
-                name="email"
-                id="email"
-                placeholder="Your email"
-                class="block dark:bg-slate-700 dark:text-gray-100 w-full rounded-md border-0 text-gray-900 shadow-sm placeholder:text-gray-400 focus:ring-1 focus:ring-inset focus:ring-indigo-600 p-4 mt-2"
-              />
-            </div>
-
-            <div class="col-span-2">
-              <label for="message" class="block dark:text-gray-100"
-                >Message</label
-              >
-              <textarea
-                rows="8"
-                name="message"
-                id="message"
-                class="block dark:bg-slate-700 dark:text-gray-100 w-full rounded-md border-0 text-gray-900 shadow-xs ring-1 ring-inset ring-gray-300 dark:ring-slate-700 placeholder:text-gray-400 focus:ring-1 focus:ring-inset focus:ring-indigo-600 dark:focus:ring-indigo-600 p-4 mt-2"
-                placeholder="Enter your message here"></textarea>
-            </div>
-
-            <div class="col-span-2">
-              <div class="flex justify-end w-full">
-                <input
-                  type="submit"
-                  value="Submit"
-                  class="block bg-indigo-700 hover:bg-indigo-900 focus:bg-indigo-900 text-white text-sm font-semibold tracking-wide uppercase shadow-sm rounded-sm cursor-pointer px-6 py-3"
-                />
-              </div>
-            </div>
-          </form>
-        </div>
-      </div>
+      <a
+        href="https://divyatarak.substack.com"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-block mt-6 px-6 py-3 rounded-md bg-lavender-700 hover:bg-lavender-600 text-white font-semibold shadow"
+      >
+      read my blog on substack
+      </a>
     </section>
+
   </main>
 </Layout>
